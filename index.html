@@ -1,0 +1,1023 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>THE GIFT EDIT — The Ultimate Shopping Experience</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+
+  --pink:#ff7eae;
+
+  --pink-light:#fff0f6;
+
+  --purple:#a78bfa;
+
+  --yellow:#ffe58a;
+
+  --ink:#34263e;
+
+  --muted:#806f88;
+
+  --white:#fff;
+
+  --line:#f0e3ef;
+
+}
+
+* {box-sizing:border-box}
+
+body {
+
+  margin:0;
+
+  font-family:'DM Sans',sans-serif;
+
+  color:var(--ink);
+
+  background:linear-gradient(135deg,#fff4f8,#f5f0ff 50%,#fff9e8);
+
+  min-height:100vh;
+
+}
+
+button,input,select {font:inherit}
+
+button {cursor:pointer}
+
+header {
+
+  padding:18px 6%;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:12px;
+
+}
+
+.logo {font-weight:800;letter-spacing:2px;font-size:17px}
+
+.logo span {color:var(--pink)}
+
+.basket-top {
+
+  background:white;border:1px solid var(--line);
+
+  padding:10px 16px;border-radius:30px;
+
+  font-weight:700;color:var(--ink);
+
+}
+
+.hero {
+
+  text-align:center;padding:55px 18px 35px;
+
+  max-width:850px;margin:auto;
+
+}
+
+.eyebrow {
+
+  display:inline-block;background:#fff;
+
+  border:1px solid var(--line);padding:8px 15px;
+
+  border-radius:30px;font-size:12px;font-weight:800;
+
+  letter-spacing:1.5px;color:#bd5790;
+
+}
+
+h1 {
+
+  font-family:'Playfair Display',serif;
+
+  font-size:clamp(42px,8vw,76px);
+
+  line-height:1.03;margin:20px 0 15px;
+
+}
+
+h1 span {color:#ed76a7}
+
+.hero p {color:var(--muted);line-height:1.7;font-size:16px}
+
+.container {width:min(1050px,92%);margin:0 auto 60px}
+
+.panel {
+
+  background:rgba(255,255,255,.88);
+
+  border:1px solid var(--line);
+
+  border-radius:25px;padding:25px;
+
+  box-shadow:0 12px 40px rgba(125,82,128,.08);
+
+  margin-bottom:22px;
+
+}
+
+.section-title {
+
+  font-family:'Playfair Display',serif;
+
+  font-size:25px;margin:0 0 18px;
+
+}
+
+.form-grid {
+
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+
+  gap:17px;
+
+}
+
+.field {display:flex;flex-direction:column;gap:8px}
+
+.field.full {grid-column:1/-1}
+
+label {font-size:13px;font-weight:800}
+
+input,select {
+
+  width:100%;padding:14px 13px;
+
+  border:1px solid #eadce9;border-radius:13px;
+
+  background:#fff;color:var(--ink);outline:none;
+
+}
+
+input:focus,select:focus {border-color:var(--pink)}
+
+.hint {font-size:11px;color:var(--muted)}
+
+.choice-row {display:flex;flex-wrap:wrap;gap:9px}
+
+.choice {
+
+  border:1px solid #eadce9;background:white;
+
+  color:var(--ink);padding:10px 14px;
+
+  border-radius:25px;font-size:13px;font-weight:700;
+
+}
+
+.choice.active {
+
+  background:#ffe4ef;border-color:#f38bb5;color:#a63e73;
+
+}
+
+.primary {
+
+  width:100%;border:0;border-radius:15px;
+
+  padding:16px;background:linear-gradient(100deg,#f47eac,#a78bfa);
+
+  color:white;font-weight:800;font-size:16px;
+
+  box-shadow:0 8px 18px rgba(210,112,171,.2);
+
+}
+
+.primary:hover {filter:brightness(1.04)}
+
+.store-list {
+
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+
+  gap:10px;margin-top:12px;
+
+}
+
+.store {
+
+  border:1px solid var(--line);background:#fff;
+
+  padding:13px 10px;border-radius:14px;
+
+  font-size:13px;font-weight:700;color:var(--ink);
+
+}
+
+.store.active {
+
+  background:#f5edff;border:2px solid #b79af4;
+
+}
+
+.results-head {
+
+  display:flex;justify-content:space-between;
+
+  align-items:center;gap:12px;flex-wrap:wrap;
+
+}
+
+.results-grid {
+
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+  gap:15px;margin-top:18px;
+
+}
+
+.gift-card {
+
+  background:#fff;border:1px solid var(--line);
+
+  border-radius:19px;padding:17px;
+
+  display:flex;flex-direction:column;gap:10px;
+
+}
+
+.gift-emoji {
+
+  width:58px;height:58px;border-radius:17px;
+
+  background:linear-gradient(135deg,#ffe5f0,#f0e8ff);
+
+  display:grid;place-items:center;font-size:30px;
+
+}
+
+.gift-card h3 {margin:0;font-size:17px}
+
+.gift-card p {margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+
+.price {font-weight:800;color:#a34b82;font-size:14px}
+
+.card-actions {display:flex;flex-direction:column;gap:8px;margin-top:auto}
+
+.find-btn,.add-btn {
+
+  display:block;text-align:center;text-decoration:none;
+
+  padding:11px;border-radius:12px;font-weight:800;font-size:12px;
+
+}
+
+.find-btn {background:#f3eaff;color:#6c4ca2}
+
+.add-btn {border:0;background:#fff0f6;color:#b3487b}
+
+.empty {
+
+  text-align:center;color:var(--muted);
+
+  padding:30px 10px;line-height:1.7;
+
+}
+
+.basket-item {
+
+  display:flex;justify-content:space-between;align-items:center;
+
+  gap:12px;padding:13px 0;border-bottom:1px solid var(--line);
+
+}
+
+.basket-item:last-child {border-bottom:0}
+
+.basket-item strong {font-size:14px}
+
+.remove {border:0;background:#fff0f5;color:#bd4f7f;border-radius:9px;padding:8px 10px}
+
+.total {font-weight:800;font-size:17px;margin-top:15px}
+
+footer {text-align:center;color:var(--muted);font-size:12px;padding:25px}
+
+.hidden {display:none}
+
+@media(max-width:600px) {
+
+  .form-grid {grid-template-columns:1fr}
+
+  .field.full {grid-column:auto}
+
+  .panel {padding:19px}
+
+  .hero {padding-top:35px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">THE <span>GIFT</span> EDIT ✦</div>
+
+  <button class="basket-top" onclick="document.getElementById('basket').scrollIntoView({behavior:'smooth'})">
+
+    🛍️ My basket (<span id="basketCount">0</span>)
+
+  </button>
+
+</header>
+
+<section class="hero">
+
+  <div class="eyebrow">THE ULTIMATE GIFT SHOPPING EXPERIENCE</div>
+
+  <h1>Find the <span>perfect gift.</span></h1>
+
+  <p>Your worldwide destination for thoughtful, fun and beautiful gifts.
+
+  Choose your country, favourite shop, budget and vibe — then create your perfect gift edit. 🎀</p>
+
+</section>
+
+<main class="container">
+
+<section class="panel">
+
+  <h2 class="section-title">01. Who are we shopping for? 💌</h2>
+
+  <div class="form-grid">
+
+    <div class="field">
+
+      <label for="recipient">Who is the gift for?</label>
+
+      <input id="recipient" placeholder="e.g. Mum, Dad, best friend">
+
+    </div>
+
+    <div class="field">
+
+      <label for="age">Recipient's age *</label>
+
+      <input id="age" type="number" min="1" max="120" placeholder="Enter age" required>
+
+    </div>
+
+    <div class="field">
+
+      <label for="country">Choose your country 🌍</label>
+
+      <select id="country" onchange="updateStores()">
+
+        <option value="US">United States</option>
+
+        <option value="EG" selected>Egypt</option>
+
+        <option value="UK">United Kingdom</option>
+
+        <option value="CA">Canada</option>
+
+        <option value="AU">Australia</option>
+
+        <option value="AE">United Arab Emirates</option>
+
+        <option value="SA">Saudi Arabia</option>
+
+        <option value="KW">Kuwait</option>
+
+        <option value="QA">Qatar</option>
+
+        <option value="BH">Bahrain</option>
+
+        <option value="IN">India</option>
+
+        <option value="MY">Malaysia</option>
+
+        <option value="SG">Singapore</option>
+
+        <option value="TH">Thailand</option>
+
+        <option value="TR">Turkey</option>
+
+        <option value="FR">France</option>
+
+        <option value="DE">Germany</option>
+
+        <option value="IT">Italy</option>
+
+        <option value="ES">Spain</option>
+
+        <option value="NL">Netherlands</option>
+
+        <option value="JP">Japan</option>
+
+        <option value="KR">South Korea</option>
+
+        <option value="IE">Ireland</option>
+
+        <option value="NZ">New Zealand</option>
+
+      </select>
+
+    </div>
+
+    <div class="field">
+
+      <label for="occasion">What's the occasion?</label>
+
+      <select id="occasion">
+
+        <option>Birthday</option>
+
+        <option>Christmas</option>
+
+        <option>Secret Santa</option>
+
+        <option>Graduation</option>
+
+        <option>Thank you</option>
+
+        <option>Wedding</option>
+
+        <option>Just because</option>
+
+        <option>Other celebration</option>
+
+      </select>
+
+    </div>
+
+    <div class="field">
+
+      <label>Gender preference</label>
+
+      <div class="choice-row" id="genderChoices">
+
+        <button class="choice active" data-value="Any" onclick="choose(this,'genderChoices')">Any</button>
+
+        <button class="choice" data-value="Female" onclick="choose(this,'genderChoices')">Female</button>
+
+        <button class="choice" data-value="Male" onclick="choose(this,'genderChoices')">Male</button>
+
+        <button class="choice" data-value="Gender neutral" onclick="choose(this,'genderChoices')">Gender neutral</button>
+
+      </div>
+
+    </div>
+
+    <div class="field">
+
+      <label for="budget">Your total budget</label>
+
+      <input id="budget" type="number" min="1" placeholder="e.g. 1000">
+
+      <span class="hint">Enter an amount in your country's currency.</span>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h2 class="section-title">02. Pick your shopping destination 🛍️</h2>
+
+  <p class="hint">Choose a shop. Your gift search links will use this shop.</p>
+
+  <div class="store-list" id="storeList"></div>
+
+</section>
+
+<section class="panel">
+
+  <h2 class="section-title">03. Choose the vibe ✨</h2>
+
+  <div class="choice-row" id="vibeChoices">
+
+    <button class="choice active" data-value="All" onclick="choose(this,'vibeChoices')">Everything</button>
+
+    <button class="choice" data-value="Cute & girly" onclick="choose(this,'vibeChoices')">🎀 Cute & girly</button>
+
+    <button class="choice" data-value="Trendy" onclick="choose(this,'vibeChoices')">💗 Trendy</button>
+
+    <button class="choice" data-value="Cozy" onclick="choose(this,'vibeChoices')">☁️ Cozy</button>
+
+    <button class="choice" data-value="Creative" onclick="choose(this,'vibeChoices')">🎨 Creative</button>
+
+    <button class="choice" data-value="Practical" onclick="choose(this,'vibeChoices')">🤍 Practical</button>
+
+    <button class="choice" data-value="Luxury" onclick="choose(this,'vibeChoices')">✨ Luxury</button>
+
+    <button class="choice" data-value="Funny" onclick="choose(this,'vibeChoices')">😂 Funny</button>
+
+  </div>
+
+  <br>
+
+  <button class="primary" onclick="generateGifts()">GENERATE MY GIFT EDIT ✨</button>
+
+  <p class="hint" style="text-align:center;margin-top:12px">Ideas and estimated price ranges are suggestions, not live store prices.</p>
+
+</section>
+
+<section class="panel hidden" id="resultsPanel">
+
+  <div class="results-head">
+
+    <h2 class="section-title" style="margin:0">Your gift edit 💝</h2>
+
+    <span class="hint" id="resultSubtitle"></span>
+
+  </div>
+
+  <div class="results-grid" id="results"></div>
+
+</section>
+
+<section class="panel" id="basket">
+
+  <h2 class="section-title">04. Your gift basket 🧺</h2>
+
+  <div id="basketItems" class="empty">Your basket is waiting for some lovely gifts!<br>Generate your gift edit and add your favourites.</div>
+
+  <div id="basketTotal" class="total hidden"></div>
+
+</section>
+
+</main>
+
+<footer>
+
+  THE GIFT EDIT ✦ Made for every celebration, everywhere. <br><br>
+
+  Prices are estimated planning ranges, not confirmed retailer prices.
+
+  Check the selected store for current prices, delivery and availability.
+
+</footer>
+
+<script>
+
+const shops = {
+
+ US: [
+
+  ["Amazon US","https://www.amazon.com/s"],
+
+  ["Walmart","https://www.walmart.com/search"],
+
+  ["Target","https://www.target.com/s"],
+
+  ["Etsy","https://www.etsy.com/search"],
+
+  ["SHEIN US","https://us.shein.com/pdsearch"]
+
+ ],
+
+ EG: [
+
+  ["Amazon Egypt","https://www.amazon.eg/s"],
+
+  ["Noon Egypt","https://www.noon.com/egypt-en/search/"],
+
+  ["Jumia Egypt","https://www.jumia.com.eg/catalog/"],
+
+  ["SHEIN","https://ar.shein.com/pdsearch"],
+
+  ["Miniso","https://www.miniso.com/"]
+
+ ],
+
+ UK: [
+
+  ["Amazon UK","https://www.amazon.co.uk/s"],
+
+  ["Argos","https://www.argos.co.uk/search/"],
+
+  ["Etsy UK","https://www.etsy.com/uk/search"],
+
+  ["SHEIN UK","https://www.shein.co.uk/pdsearch"]
+
+ ],
+
+ CA: [
+
+  ["Amazon Canada","https://www.amazon.ca/s"],
+
+  ["Walmart Canada","https://www.walmart.ca/search"],
+
+  ["Etsy Canada","https://www.etsy.com/ca/search"]
+
+ ],
+
+ AU: [
+
+  ["Amazon Australia","https://www.amazon.com.au/s"],
+
+  ["Kmart","https://www.kmart.com.au/search/"],
+
+  ["Etsy Australia","https://www.etsy.com/au/search"]
+
+ ],
+
+ AE: [
+
+  ["Amazon UAE","https://www.amazon.ae/s"],
+
+  ["Noon UAE","https://www.noon.com/uae-en/search/"],
+
+  ["SHEIN UAE","https://ar.shein.com/pdsearch"]
+
+ ],
+
+ SA: [
+
+  ["Amazon Saudi","https://www.amazon.sa/s"],
+
+  ["Noon Saudi","https://www.noon.com/saudi-en/search/"],
+
+  ["SHEIN Saudi","https://ar.shein.com/pdsearch"]
+
+ ],
+
+ KW: [["Xcite","https://www.xcite.com/"],["Noon","https://www.noon.com/"],["SHEIN","https://ar.shein.com/"]],
+
+ QA: [["Lulu Qatar","https://www.luluhypermarket.com/"],["Noon","https://www.noon.com/"],["SHEIN","https://ar.shein.com/"]],
+
+ BH: [["Lulu Bahrain","https://www.luluhypermarket.com/"],["Noon","https://www.noon.com/"],["SHEIN","https://ar.shein.com/"]],
+
+ IN: [["Amazon India","https://www.amazon.in/s"],["Flipkart","https://www.flipkart.com/search"],["Myntra","https://www.myntra.com/"]],
+
+ MY: [["Shopee Malaysia","https://shopee.com.my/search"],["Lazada Malaysia","https://www.lazada.com.my/catalog/"],["Amazon","https://www.amazon.com/"]],
+
+ SG: [["Shopee Singapore","https://shopee.sg/search"],["Lazada Singapore","https://www.lazada.sg/catalog/"],["Amazon","https://www.amazon.sg/s"]],
+
+ TH: [["Shopee Thailand","https://shopee.co.th/search"],["Lazada Thailand","https://www.lazada.co.th/catalog/"],["SHEIN","https://th.shein.com/"]],
+
+ TR: [["Trendyol","https://www.trendyol.com/sr"],["Amazon Turkey","https://www.amazon.com.tr/s"],["SHEIN","https://tr.shein.com/"]],
+
+ FR: [["Amazon France","https://www.amazon.fr/s"],["Cdiscount","https://www.cdiscount.com/search/10/"],["Etsy France","https://www.etsy.com/fr/search"]],
+
+ DE: [["Amazon Germany","https://www.amazon.de/s"],["OTTO","https://www.otto.de/suche/"],["Etsy Germany","https://www.etsy.com/de/search"]],
+
+ IT: [["Amazon Italy","https://www.amazon.it/s"],["Zalando","https://www.zalando.it/catalogo/"],["Etsy Italy","https://www.etsy.com/it/search"]],
+
+ ES: [["Amazon Spain","https://www.amazon.es/s"],["El Corte Inglés","https://www.elcorteingles.es/search/"],["Etsy Spain","https://www.etsy.com/es/search"]],
+
+ NL: [["Bol","https://www.bol.com/nl/nl/s/"],["Amazon Netherlands","https://www.amazon.nl/s"],["Etsy","https://www.etsy.com/nl/search"]],
+
+ JP: [["Amazon Japan","https://www.amazon.co.jp/s"],["Rakuten","https://search.rakuten.co.jp/search/mall/"],["SHEIN Japan","https://jp.shein.com/"]],
+
+ KR: [["Coupang","https://www.coupang.com/np/search"],["Gmarket","https://browse.gmarket.co.kr/search"],["SHEIN Korea","https://kr.shein.com/"]],
+
+ IE: [["Amazon UK","https://www.amazon.co.uk/s"],["Etsy Ireland","https://www.etsy.com/ie/search"],["SHEIN","https://www.shein.com/"]],
+
+ NZ: [["Mighty Ape","https://www.mightyape.co.nz/search"],["The Warehouse","https://www.thewarehouse.co.nz/search"],["Amazon Australia","https://www.amazon.com.au/s"]]
+
+};
+
+const currencies = {
+
+ US:"$",EG:"EGP ",UK:"£",CA:"C$",AU:"A$",AE:"AED ",SA:"SAR ",
+
+ KW:"KWD ",QA:"QAR ",BH:"BHD ",IN:"₹",MY:"RM ",SG:"S$",TH:"฿",
+
+ TR:"₺",FR:"€",DE:"€",IT:"€",ES:"€",NL:"€",JP:"¥",KR:"₩",IE:"€",NZ:"NZ$"
+
+};
+
+const gifts = [
+
+ {name:"Cute stationery set",emoji:"📚",vibes:["Cute & girly","Creative","Practical"],desc:"A pretty set of notebooks, pens and accessories."},
+
+ {name:"Fun board game",emoji:"🎲",vibes:["Funny","Practical"],desc:"A game for family nights and fun with friends."},
+
+ {name:"Fluffy socks",emoji:"🧦",vibes:["Cute & girly","Cozy"],desc:"A soft and cosy everyday treat."},
+
+ {name:"Reusable water bottle",emoji:"🥤",vibes:["Trendy","Practical"],desc:"A useful bottle in a fun colour or design."},
+
+ {name:"Self-care gift set",emoji:"🧴",vibes:["Cute & girly","Luxury"],desc:"A little collection of everyday pampering treats."},
+
+ {name:"Jewellery organiser",emoji:"💍",vibes:["Cute & girly","Practical"],desc:"A pretty place to keep little accessories."},
+
+ {name:"LED room lights",emoji:"💡",vibes:["Trendy","Cozy"],desc:"Decorative lighting for a cosy space."},
+
+ {name:"Photo frame",emoji:"🖼️",vibes:["Cute & girly","Practical"],desc:"A frame for a favourite memory or photo."},
+
+ {name:"Plush toy",emoji:"🧸",vibes:["Cute & girly","Cozy"],desc:"A soft and adorable plush companion."},
+
+ {name:"Art and craft kit",emoji:"🎨",vibes:["Creative"],desc:"A creative kit for making something special."},
+
+ {name:"Travel organiser",emoji:"🧳",vibes:["Practical","Luxury"],desc:"A handy organiser for trips and weekends away."},
+
+ {name:"Desk accessories",emoji:"🖇️",vibes:["Trendy","Practical"],desc:"Small accessories to brighten a desk."},
+
+ {name:"Cute mug",emoji:"☕",vibes:["Cute & girly","Cozy"],desc:"A lovely mug for a favourite drink."},
+
+ {name:"Home decor piece",emoji:"🏡",vibes:["Luxury","Cozy"],desc:"A decorative item to make a room feel special."},
+
+ {name:"Puzzle set",emoji:"🧩",vibes:["Funny","Creative"],desc:"A fun activity to enjoy in free time."},
+
+ {name:"Makeup pouch",emoji:"💄",vibes:["Cute & girly","Trendy"],desc:"A handy pouch for everyday essentials."},
+
+ {name:"Cute tote bag",emoji:"👜",vibes:["Trendy","Practical"],desc:"A useful bag with a fun design."},
+
+ {name:"Snack gift box",emoji:"🍬",vibes:["Funny","Cute & girly"],desc:"A selection of sweet or savoury treats."},
+
+ {name:"Pretty journal",emoji:"📔",vibes:["Cute & girly","Creative"],desc:"A journal for notes, plans and ideas."},
+
+ {name:"Soft blanket",emoji:"☁️",vibes:["Cozy","Luxury"],desc:"A cosy blanket for relaxing at home."},
+
+ {name:"Phone stand",emoji:"📱",vibes:["Trendy","Practical"],desc:"A useful stand for a desk or bedside table."},
+
+ {name:"Baking kit",emoji:"🧁",vibes:["Creative","Funny"],desc:"A fun starter set for baking at home."},
+
+ {name:"Personalised keychain",emoji:"🔑",vibes:["Cute & girly","Trendy"],desc:"A small accessory with a personal touch."},
+
+ {name:"Sunglasses case",emoji:"🕶️",vibes:["Practical","Trendy"],desc:"A handy case to protect sunglasses."}
+
+];
+
+let selectedStore = "";
+
+let selectedStoreUrl = "";
+
+let basket = [];
+
+let currentGifts = [];
+
+function choose(button, groupId) {
+
+ document.querySelectorAll("#"+groupId+" .choice").forEach(b=>b.classList.remove("active"));
+
+ button.classList.add("active");
+
+}
+
+function getChoice(groupId) {
+
+ return document.querySelector("#"+groupId+" .choice.active")?.dataset.value || "Any";
+
+}
+
+function updateStores() {
+
+ const country = document.getElementById("country").value;
+
+ const list = document.getElementById("storeList");
+
+ list.innerHTML = "";
+
+ selectedStore = "";
+
+ selectedStoreUrl = "";
+
+ shops[country].forEach((shop,index)=>{
+
+  const button = document.createElement("button");
+
+  button.className = "store";
+
+  button.textContent = shop[0];
+
+  button.onclick = ()=>{
+
+   document.querySelectorAll(".store").forEach(s=>s.classList.remove("active"));
+
+   button.classList.add("active");
+
+   selectedStore = shop[0];
+
+   selectedStoreUrl = shop[1];
+
+  };
+
+  list.appendChild(button);
+
+  if(index===0) button.click();
+
+ });
+
+}
+
+function money(value) {
+
+ const country = document.getElementById("country").value;
+
+ return (currencies[country] || "") + Number(value).toLocaleString();
+
+}
+
+function generateGifts() {
+
+ const age = Number(document.getElementById("age").value);
+
+ const budget = Number(document.getElementById("budget").value);
+
+ const recipient = document.getElementById("recipient").value.trim();
+
+ const vibe = getChoice("vibeChoices");
+
+ if(!age || age<1 || age>120) {
+
+  alert("Please enter the recipient's age first.");
+
+  document.getElementById("age").focus();
+
+  return;
+
+ }
+
+ if(!budget || budget<=0) {
+
+  alert("Please enter your budget first.");
+
+  document.getElementById("budget").focus();
+
+  return;
+
+ }
+
+ if(!selectedStore) {
+
+  alert("Please choose a shopping store first.");
+
+  return;
+
+ }
+
+ let list = gifts.filter(g=>vibe==="All" || g.vibes.includes(vibe));
+
+ if(age<13) {
+
+  list = list.filter(g=>!["Makeup pouch","Self-care gift set"].includes(g.name));
+
+ }
+
+ if(age>=13 && age<=19) {
+
+  list = list.filter(g=>g.vibes.some(v=>["Trendy","Cute & girly","Creative","Cozy"].includes(v)));
+
+ }
+
+ if(list.length===0) list = gifts;
+
+ currentGifts = list.slice(0,12);
+
+ const currency = document.getElementById("country").value;
+
+ const results = document.getElementById("results");
+
+ results.innerHTML = "";
+
+ currentGifts.forEach((gift,index)=>{
+
+  const low = Math.max(1,Math.floor(budget*(0.20+(index%5)*0.025)));
+
+  const high = Math.max(low,Math.floor(budget*(0.42+(index%5)*0.035)));
+
+  const searchUrl = selectedStoreUrl.includes("miniso.com")
+
+    ? selectedStoreUrl
+
+    : selectedStoreUrl + "?k=" + encodeURIComponent(gift.name);
+
+  const card = document.createElement("article");
+
+  card.className = "gift-card";
+
+  card.innerHTML = `
+
+   <div class="gift-emoji">${gift.emoji}</div>
+
+   <h3>${gift.name}</h3>
+
+   <p>${gift.desc}</p>
+
+   <div class="price">Estimated idea range: ${money(low)} – ${money(high)}</div>
+
+   <div class="card-actions">
+
+    <a class="find-btn" href="${searchUrl}" target="_blank" rel="noopener">Find it at ${selectedStore} ↗</a>
+
+    <button class="add-btn" type="button">＋ Add to my basket</button>
+
+   </div>`;
+
+  card.querySelector(".add-btn").onclick = ()=>addToBasket(gift,low,high);
+
+  results.appendChild(card);
+
+ });
+
+ document.getElementById("resultsPanel").classList.remove("hidden");
+
+ document.getElementById("resultSubtitle").textContent =
+
+  "For "+(recipient || "your recipient")+" • "+selectedStore;
+
+ document.getElementById("resultsPanel").scrollIntoView({behavior:"smooth",block:"start"});
+
+}
+
+function addToBasket(gift,low,high) {
+
+ if(basket.some(item=>item.name===gift.name)) {
+
+  alert("This gift idea is already in your basket!");
+
+  return;
+
+ }
+
+ basket.push({name:gift.name,emoji:gift.emoji,low,high});
+
+ renderBasket();
+
+}
+
+function removeFromBasket(index) {
+
+ basket.splice(index,1);
+
+ renderBasket();
+
+}
+
+function renderBasket() {
+
+ document.getElementById("basketCount").textContent = basket.length;
+
+ const items = document.getElementById("basketItems");
+
+ const total = document.getElementById("basketTotal");
+
+ if(basket.length===0) {
+
+  items.className="empty";
+
+  items.innerHTML="Your basket is waiting for some lovely gifts!<br>Generate your gift edit and add your favourites.";
+
+  total.classList.add("hidden");
+
+  return;
+
+ }
+
+ items.className="";
+
+ items.innerHTML="";
+
+ basket.forEach((item,index)=>{
+
+  const row=document.createElement("div");
+
+  row.className="basket-item";
+
+  row.innerHTML=`
+
+   <div><strong>${item.emoji} ${item.name}</strong><br>
+
+   <span class="hint">${money(item.low)} – ${money(item.high)}</span></div>
+
+   <button class="remove" type="button">Remove</button>`;
+
+  row.querySelector(".remove").onclick=()=>removeFromBasket(index);
+
+  items.appendChild(row);
+
+ });
+
+ const lowTotal=basket.reduce((sum,item)=>sum+item.low,0);
+
+ const highTotal=basket.reduce((sum,item)=>sum+item.high,0);
+
+ total.textContent="Estimated basket total: "+money(lowTotal)+" – "+money(highTotal);
+
+ total.classList.remove("hidden");
+
+}
+
+updateStores();
+
+renderBasket();
+
+</script>
+
+</body>
+
+</html>
